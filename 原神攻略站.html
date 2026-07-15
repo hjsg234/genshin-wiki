@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原神攻略站 — 角色、深渊、组队全攻略</title>
+<meta name="description" content="最新最全的原神攻略，覆盖角色培养、深境螺旋、组队阵容、武器圣遗物推荐，新手到进阶全覆盖。">
+<meta name="keywords" content="原神攻略,原神角色,深境螺旋,原神阵容,原神武器,原神圣遗物,胡桃攻略,那维莱特攻略,雷电将军攻略">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg0: #f0efeb;
+    --bg1: #f7f7f5;
+    --bg2: #ffffff;
+    --text1: #1a1a1a;
+    --text2: #6b6b6b;
+    --text3: #9e9e9e;
+    --border: rgba(0,0,0,0.1);
+    --border-md: rgba(0,0,0,0.18);
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --radius: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg0: #161616;
+      --bg1: #1e1e1e;
+      --bg2: #2a2a2a;
+      --text1: #e8e8e8;
+      --text2: #a0a0a0;
+      --text3: #666666;
+      --border: rgba(255,255,255,0.1);
+      --border-md: rgba(255,255,255,0.18);
+      --teal-50: #0a2a1f;
+      --teal-100: #1a4a35;
+      --teal-200: #1D9E75;
+      --teal-400: #1D9E75;
+      --teal-600: #5DCAA5;
+      --teal-800: #9FE1CB;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg0);
+    color: var(--text1);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .hdr {
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--teal-800);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--teal-400);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon i { color: #fff; font-size: 17px; }
+
+  .srch {
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg1);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 13px;
+  }
+
+  .srch i { color: var(--text3); font-size: 15px; flex-shrink: 0; }
+
+  .srch input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: var(--text1);
+    width: 100%;
+  }
+
+  .srch input::placeholder { color: var(--text3); }
+
+  .ver-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-weight: 500;
+    white-space: nowrap;
+    border: 0.5px solid var(--teal-100);
+  }
+
+  /* ── Notice bar ── */
+  .notice {
+    background: var(--teal-50);
+    border-bottom: 0.5px solid var(--teal-100);
+    padding: 7px 24px;
+    font-size: 12px;
+    color: var(--teal-600);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .notice i { font-size: 14px; flex-shrink: 0; }
+
+  /* ── Category tabs ── */
+  .cats {
+    display: flex;
+    gap: 6px;
+    padding: 10px 24px;
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cats::-webkit-scrollbar { display: none; }
+
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+    font-family: inherit;
+  }
+
+  .cat:hover { border-color: var(--teal-400); color: var(--teal-600); }
+
+  .cat.active {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    border-color: var(--teal-200);
+    font-weight: 500;
+  }
+
+  .cat i { font-size: 13px; }
+
+  /* ── Body grid ── */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 140px);
+  }
+
+  /* ── Article list ── */
+  .list {
+    padding: 14px 18px;
+    background: var(--bg2);
+    border-right: 0.5px solid var(--border);
+  }
+
+  .list-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .list-lbl {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .sort-btn {
+    font-size: 11px;
+    color: var(--teal-400);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-family: inherit;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+
+  .card:hover { border-color: var(--teal-200); }
+  .card.active { border-color: var(--teal-400); background: var(--teal-50); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .el-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .el-pyro    { background: #FAECE7; color: #4A1B0C; }
+  .el-hydro   { background: #E6F1FB; color: #042C53; }
+  .el-anemo   { background: #E1F5EE; color: #04342C; }
+  .el-geo     { background: #FAEEDA; color: #412402; }
+  .el-electro { background: #EEEDFE; color: #26215C; }
+  .el-cryo    { background: #E6F1FB; color: #042C53; }
+  .el-dendro  { background: #EAF3DE; color: #173404; }
+  .el-multi   { background: #F1EFE8; color: #2C2C2A; }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text3);
+    padding: 0;
+    transition: color .15s;
+    flex-shrink: 0;
+  }
+
+  .fav-btn.saved { color: #D85A30; }
+
+  .new-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: #D85A30;
+    background: #FAECE7;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 4px;
+    vertical-align: 1px;
+    font-weight: 500;
+  }
+
+  .hot-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--teal-800);
+    background: var(--teal-50);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 4px;
+    vertical-align: 1px;
+    font-weight: 500;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text1);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text3);
+    flex-wrap: wrap;
+  }
+
+  .card-meta i { font-size: 12px; vertical-align: -1px; margin-right: 2px; }
+
+  /* ── Detail panel ── */
+  .detail {
+    padding: 18px;
+    background: var(--bg1);
+    position: sticky;
+    top: 140px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .hero {
+    background: var(--teal-50);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 0.5px solid var(--teal-100);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .hero-cat {
+    font-size: 11px;
+    color: var(--teal-600);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .ver-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--teal-800);
+    color: var(--teal-50);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--teal-800);
+    line-height: 1.35;
+    margin-bottom: 9px;
+  }
+
+  .hero-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .htag {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: rgba(29,158,117,.13);
+    color: var(--teal-600);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--teal-600);
+    flex-wrap: wrap;
+  }
+
+  .hero-stats i { font-size: 13px; vertical-align: -1px; margin-right: 2px; }
+
+  /* ── Rating ── */
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    background: var(--bg2);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .stars { color: #BA7517; font-size: 14px; letter-spacing: 1px; }
+  .rnum { font-size: 14px; font-weight: 500; color: var(--text1); }
+  .rcnt { font-size: 11px; color: var(--text3); }
+
+  /* ── Detail sections ── */
+  .dsec { margin-bottom: 14px; }
+
+  .dsec-h {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text1);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dsec-h i { color: var(--teal-400); font-size: 15px; }
+
+  /* ── Character grid ── */
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .char-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: var(--bg2);
+    font-size: 10px;
+    color: var(--text2);
+    text-align: center;
+  }
+
+  .char-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  /* ── Steps ── */
+  .steps { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin-bottom: 9px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+
+  .snum {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--teal-400);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Tip box ── */
+  .tip {
+    background: var(--bg2);
+    border-left: 3px solid var(--teal-400);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 13px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  /* ── Actions ── */
+  .action-row {
+    display: flex;
+    gap: 7px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 7px 15px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity .15s;
+    text-decoration: none;
+  }
+
+  .btn:hover { opacity: .8; }
+  .btn-p { background: var(--teal-400); color: #fff; border: none; }
+  .btn-s { background: var(--bg2); color: var(--text2); border: 0.5px solid var(--border-md); }
+
+  /* ── Ad slot ── */
+  .ad-slot {
+    border: 1px dashed var(--border-md);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 14px;
+  }
+
+  .ad-slot i { font-size: 18px; display: block; margin-bottom: 4px; }
+
+  /* ── Empty state ── */
+  .empty {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text3);
+  }
+
+  .empty i { font-size: 30px; display: block; margin-bottom: 8px; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text3);
+    border-top: 0.5px solid var(--border);
+    background: var(--bg2);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .body { grid-template-columns: 1fr; }
+    .detail { position: static; max-height: none; top: auto; }
+    .hdr { padding: 10px 16px; gap: 10px; }
+    .notice { padding: 7px 16px; }
+    .cats { padding: 8px 16px; }
+    .list { padding: 12px 14px; }
+    .detail { padding: 14px; }
+    .chars-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="hdr">
+  <a class="logo" href="#">
+    <div class="logo-icon"><i class="ti ti-wind" aria-hidden="true"></i></div>
+    原神攻略站
+  </a>
+  <div class="srch">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input id="q" type="search" placeholder="搜索角色、副本、队伍…" oninput="render()" autocomplete="off">
+  </div>
+  <span class="ver-badge">5.x 版本</span>
+</header>
+
+<!-- Notice -->
+<div class="notice">
+  <i class="ti ti-bell-ringing" aria-hidden="true"></i>
+  5.7 版本更新：新角色「坎蒂丝」重新调整 · 深境螺旋第 12 层阵容已更新
+</div>
+
+<!-- Category tabs -->
+<nav class="cats" aria-label="文章分类">
+  <button class="cat active" onclick="setCat(this,'all')"><i class="ti ti-layout-grid" aria-hidden="true"></i>全部</button>
+  <button class="cat" onclick="setCat(this,'char')"><i class="ti ti-user" aria-hidden="true"></i>角色攻略</button>
+  <button class="cat" onclick="setCat(this,'team')"><i class="ti ti-users" aria-hidden="true"></i>组队阵容</button>
+  <button class="cat" onclick="setCat(this,'abyss')"><i class="ti ti-shield" aria-hidden="true"></i>深境螺旋</button>
+  <button class="cat" onclick="setCat(this,'weapon')"><i class="ti ti-sword" aria-hidden="true"></i>武器装备</button>
+  <button class="cat" onclick="setCat(this,'beginner')"><i class="ti ti-star" aria-hidden="true"></i>新手入门</button>
+</nav>
+
+<!-- Body -->
+<div class="body">
+  <main class="list">
+    <div class="list-hdr">
+      <span class="list-lbl" id="lbl">全部</span>
+      <button class="sort-btn" onclick="toggleSort()">
+        <i class="ti ti-arrows-sort" aria-hidden="true"></i>
+        <span id="sort-lbl">最新</span>
+      </button>
+    </div>
+    <div id="cards"></div>
+  </main>
+
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+
+<footer class="footer">© 2025 原神攻略站 · 每日更新 · 数据基于游戏实测</footer>
+
+<script>
+const EL = { pyro:'🔥', hydro:'💧', anemo:'🌀', geo:'⛏️', electro:'⚡', cryo:'❄️', dendro:'🌱', multi:'✨' };
+const ELC = { pyro:'el-pyro', hydro:'el-hydro', anemo:'el-anemo', geo:'el-geo', electro:'el-electro', cryo:'el-cryo', dendro:'el-dendro', multi:'el-multi' };
+
+const data = [
+  {
+    id:0, cat:'char', el:'pyro', hot:true, isNew:false,
+    title:'胡桃完整攻略 — 2025 最强火系主 C',
+    cat_label:'角色攻略', version:'5.6',
+    tags:['火系','主C','高爆发'],
+    views:'38,200', likes:1420, time:'2 天前', rating:4.9, rcount:892,
+    chars:[{n:'胡桃',e:'pyro'},{n:'行秋',e:'hydro'},{n:'钟离',e:'geo'},{n:'万叶',e:'anemo'}],
+    steps:[
+      '胡桃 E 技能进入蝴蝶状态后立刻消耗 HP 提升攻击力',
+      '蒸发反应是核心：行秋挂水后胡桃叠蒸发倍率',
+      '钟离护盾隔绝伤害，让胡桃低血量 buff 维持更久',
+      '万叶 E 下坠聚怪，增加对应元素伤害加成'
+    ],
+    tip1:'武器首选「护摩之杖」（低血量加成与胡桃机制高度契合）；五星不可用时选「龙吟」，大幅提升过渡效果。',
+    tip2:'圣遗物优选 4 件「追忆之注连」，暴击率优先堆至 70% 以上，搭配暴击伤害最大化输出。'
+  },
+  {
+    id:1, cat:'char', el:'hydro', hot:false, isNew:true,
+    title:'那维莱特完整攻略 — 水系最强输出',
+    cat_label:'角色攻略', version:'5.7',
+    tags:['水系','主C','零命可用'],
+    views:'21,000', likes:780, time:'1 天前', rating:4.8, rcount:560,
+    chars:[{n:'那维莱特',e:'hydro'},{n:'芙宁娜',e:'hydro'},{n:'万叶',e:'anemo'},{n:'钟离',e:'geo'}],
+    steps:[
+      '长按普通攻击蓄力可发动「审判」水球伤害',
+      '芙宁娜 Q 为团队提供大量治疗并叠加伤害',
+      '万叶聚怪扩散水元素，提升整体输出环境',
+      '钟离护盾防打断，保障那维莱特蓄力输出'
+    ],
+    tip1:'武器推荐「苍古自由之誓」或「不灭龙瞳」（五星首选）；四星用「西风秘典」保证元素爆发循环。',
+    tip2:'圣遗物推荐 4 件「沉沦之心」，暴击率 70% 以上后提升暴击伤害投入。治疗量越高那维莱特自身增伤越多。'
+  },
+  {
+    id:2, cat:'abyss', el:'multi', hot:true, isNew:false,
+    title:'深境螺旋 12 层满星攻略 — 5.7 版本',
+    cat_label:'深境螺旋', version:'5.7',
+    tags:['深渊','12层','零氪'],
+    views:'52,000', likes:2300, time:'3 小时前', rating:4.9, rcount:1240,
+    chars:[{n:'那维莱特',e:'hydro'},{n:'胡桃',e:'pyro'},{n:'钟离',e:'geo'},{n:'万叶',e:'anemo'}],
+    steps:[
+      '上半推荐：水雷国队（行秋+北斗+菲谢尔+砂糖）',
+      '下半推荐：胡桃蒸发队（胡桃+行秋+钟离+万叶）',
+      '12-1：先清右侧精英怪，再集中打左侧',
+      '12-3：集中火力先击杀盾卫，再打主目标'
+    ],
+    tip1:'本期深渊敌人有大量岩甲单位，建议至少带一个火系或重击破甲角色。',
+    tip2:'上半时间紧，节奏关键。开场立刻用万叶聚怪再输出，不要逐个击破，节省时间。'
+  },
+  {
+    id:3, cat:'team', el:'multi', hot:false, isNew:false,
+    title:'永冻队完整组队指南 — 控场+高伤',
+    cat_label:'组队阵容', version:'5.6',
+    tags:['冻结','控制','辅助向'],
+    views:'14,500', likes:490, time:'5 天前', rating:4.6, rcount:320,
+    chars:[{n:'神里绫华',e:'cryo'},{n:'行秋',e:'hydro'},{n:'万叶',e:'anemo'},{n:'迪奥娜',e:'cryo'}],
+    steps:[
+      '神里绫华 E 冲刺挂冰后用普攻+重击输出',
+      '行秋 Q 持续挂水触发冻结反应',
+      '万叶 E 扩散冰元素并提升冰伤加成 40%',
+      '迪奥娜护盾+治疗，保持团队续航'
+    ],
+    tip1:'冻结队核心是"持续挂水+挂冰"的节奏，行秋 Q 是关键，确保 Q 不断档。',
+    tip2:'碎冰反应能对冻结单位造成额外伤害，在永冻队中配上超导（雷）可进一步提升输出。'
+  },
+  {
+    id:4, cat:'weapon', el:'multi', hot:false, isNew:false,
+    title:'四星武器终极推荐 — 零氪玩家必看',
+    cat_label:'武器装备', version:'5.6',
+    tags:['四星','零氪','通用'],
+    views:'29,000', likes:950, time:'1 周前', rating:4.7, rcount:710,
+    chars:[{n:'行秋',e:'hydro'},{n:'万叶',e:'anemo'},{n:'北斗',e:'electro'},{n:'香菱',e:'pyro'}],
+    steps:[
+      '法器：「西风秘典」续航最强，辅助与主C均可用',
+      '单手剑：「西风剑」续航，「铁蜂刺」低命座超强',
+      '长柄：「西风长枪」或「喜多院十文字」万用',
+      '弓：「祭礼弓」大招续航；「绝弦」激化阵容专用'
+    ],
+    tip1:'西风系列是四星武器性价比之王，元素充能回复对输出循环的贡献远超同分段武器。',
+    tip2:'锻造武器「衔珠海皇」（法器）和「桂木斩长正」（单手剑）在特定角色上媲美五星，强烈推荐打造。'
+  },
+  {
+    id:5, cat:'beginner', el:'multi', hot:true, isNew:false,
+    title:'原神零基础入门：从 AR1 到 AR55 完整路线',
+    cat_label:'新手入门', version:'5.x',
+    tags:['零基础','路线','必读'],
+    views:'61,000', likes:2800, time:'2 周前', rating:4.9, rcount:2100,
+    chars:[{n:'旅行者',e:'anemo'},{n:'安柏',e:'pyro'},{n:'丽莎',e:'electro'},{n:'柯莱',e:'dendro'}],
+    steps:[
+      'AR1-20：跟主线走，不要刷圣遗物，先推剧情',
+      'AR20-35：完成冒险家手册任务，开启元素力系统',
+      'AR35-45：开始刷圣遗物，优先培养一名主 C',
+      'AR45-55：推深境螺旋，按阵容培养完整队伍'
+    ],
+    tip1:'树脂是最宝贵资源，AR35 前不要用于刷圣遗物副本——等级太低圣遗物品质很差。',
+    tip2:'每天登录领取日常委托奖励（原石 x60），坚持一个月可以积攒接近一次十连的原石。'
+  },
+  {
+    id:6, cat:'char', el:'electro', hot:false, isNew:true,
+    title:'雷电将军完整攻略 — 雷系神明最强用法',
+    cat_label:'角色攻略', version:'5.7',
+    tags:['雷系','爆发输出','辅助'],
+    views:'17,800', likes:620, time:'今天', rating:4.8, rcount:440,
+    chars:[{n:'雷电将军',e:'electro'},{n:'香菱',e:'pyro'},{n:'行秋',e:'hydro'},{n:'北斗',e:'electro'}],
+    steps:[
+      '雷电将军 Q 进入梦想一刀形态',
+      '梦想一刀阶段给全队充能，换其他角色开技能',
+      '回到雷电将军再次普攻触发协同攻击',
+      '香菱+行秋在后台持续输出，借助协同攻击放大伤害'
+    ],
+    tip1:'武器首选「薙草之稻光」（专武）；四星中「喜多院十文字」是最优解，提升元素战技伤害。',
+    tip2:'雷电将军与香菱、行秋、北斗的"国家队"组合是当前深渊最稳定的通关阵容，强烈推荐新手培养。'
+  }
+];
+
+let favs = new Set();
+let cat = 'all';
+let sort = 'new';
+let sel = 0;
+
+function filtered() {
+  let list = data;
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  if (cat === 'hot') list = list.filter(a => a.hot);
+  else if (cat !== 'all') list = list.filter(a => a.cat === cat);
+  if (q) list = list.filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    a.tags.some(t => t.includes(q)) ||
+    a.cat_label.includes(q) ||
+    a.chars.some(c => c.n.includes(q))
+  );
+  if (sort === 'hot') list = [...list].sort((a, b) => b.likes - a.likes);
+  return list;
+}
+
+function renderCards() {
+  const list = filtered();
+  document.getElementById('lbl').textContent = `共 ${list.length} 篇`;
+  const el = document.getElementById('cards');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty"><i class="ti ti-mood-empty" aria-hidden="true"></i>没有找到相关攻略</div>';
+    return;
+  }
+  el.innerHTML = list.map(a => `
+    <div class="card${a.id === sel ? ' active' : ''}" onclick="selectArt(${a.id})">
+      <div class="card-top">
+        <span class="el-badge ${ELC[a.el]}">${EL[a.el]} ${a.cat_label}</span>
+        <button class="fav-btn${favs.has(a.id) ? ' saved' : ''}" onclick="toggleFav(event,${a.id})" aria-label="${favs.has(a.id) ? '取消收藏' : '收藏'}">
+          <i class="ti ti-bookmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="card-title">
+        ${a.isNew ? '<span class="new-tag">NEW</span>' : ''}
+        ${a.hot ? '<span class="hot-tag">热门</span>' : ''}
+        ${a.title}
+      </div>
+      <div class="card-meta">
+        <span><i class="ti ti-clock" aria-hidden="true"></i>${a.time}</span>
+        <span><i class="ti ti-eye" aria-hidden="true"></i>${a.views}</span>
+        <span><i class="ti ti-heart" aria-hidden="true"></i>${a.likes}</span>
+        <span><i class="ti ti-layers" aria-hidden="true"></i>v${a.version}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDetail(id) {
+  const a = data.find(x => x.id === id);
+  if (!a) return;
+  const full = Math.round(a.rating);
+  const stars = '★'.repeat(full) + '☆'.repeat(5 - full);
+  document.getElementById('detail').innerHTML = `
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-cat">${a.cat_label}</div>
+        <span class="ver-chip">v${a.version}</span>
+      </div>
+      <div class="hero-title">${a.title}</div>
+      <div class="hero-tags">${a.tags.map(t => `<span class="htag">${t}</span>`).join('')}</div>
+      <div class="hero-stats">
+        <span><i class="ti ti-eye" aria-hidden="true"></i>${a.views} 阅读</span>
+        <span><i class="ti ti-heart" aria-hidden="true"></i>${a.likes} 点赞</span>
+        <span><i class="ti ti-clock" aria-hidden="true"></i>${a.time}</span>
+      </div>
+    </div>
+
+    <div class="rating-row">
+      <span class="stars">${stars}</span>
+      <span class="rnum">${a.rating}</span>
+      <span class="rcnt">(${a.rcount} 人评分)</span>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-users" aria-hidden="true"></i>推荐阵容</div>
+      <div class="chars-grid">
+        ${a.chars.map(c => `
+          <div class="char-pill">
+            <div class="char-icon el-badge ${ELC[c.e]}">${EL[c.e]}</div>
+            <span>${c.n}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-list-check" aria-hidden="true"></i>核心操作步骤</div>
+      <ul class="steps">
+        ${a.steps.map((s, i) => `
+          <li class="step">
+            <div class="snum">${i + 1}</div>
+            <span>${s}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-sword" aria-hidden="true"></i>武器 & 圣遗物</div>
+      <div class="tip">${a.tip1}</div>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-bulb" aria-hidden="true"></i>进阶技巧</div>
+      <div class="tip">${a.tip2}</div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-p" onclick="this.innerHTML='<i class=\\'ti ti-check\\'></i> 已点赞'">
+        <i class="ti ti-thumb-up" aria-hidden="true"></i> 有帮助
+      </button>
+      <button class="btn btn-s" onclick="copyLink(this)">
+        <i class="ti ti-share" aria-hidden="true"></i> 分享
+      </button>
+    </div>
+
+    <div class="ad-slot">
+      <i class="ti ti-ad" aria-hidden="true"></i>
+      广告位 — 接入 Google AdSense 后自动展示
+    </div>
+  `;
+}
+
+function render() { renderCards(); }
+
+function setCat(btn, c) {
+  cat = c;
+  document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function toggleSort() {
+  sort = sort === 'new' ? 'hot' : 'new';
+  document.getElementById('sort-lbl').textContent = sort === 'new' ? '最新' : '最热';
+  renderCards();
+}
+
+function toggleFav(e, id) {
+  e.stopPropagation();
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  renderCards();
+}
+
+function selectArt(id) {
+  sel = id;
+  renderCards();
+  renderDetail(id);
+  if (window.innerWidth <= 768) {
+    document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function copyLink(btn) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { btn.innerHTML = '<i class="ti ti-check"></i> 已复制'; });
+  }
+}
+
+renderCards();
+renderDetail(0);
+</script>
+</body>
+</html>
