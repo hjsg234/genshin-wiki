@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原神攻略站 — 角色培养、深境螺旋、阵容推荐 2025</title>
+<meta name="description" content="最新最全的原神攻略，覆盖胡桃、那维莱特、雷电将军等热门角色培养，深境螺旋12层满星攻略，零氪阵容推荐，新手入门到进阶全覆盖。每日更新。">
+<meta name="keywords" content="原神攻略,原神角色攻略,深境螺旋,原神阵容,胡桃攻略,那维莱特攻略,雷电将军攻略,钟离攻略,万叶攻略,原神新手,原神零氪,原神2025">
+<link rel="canonical" href="https://hjsg234.github.io/genshin-wiki/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#f0efeb;--bg1:#f7f7f5;--bg2:#fff;
+  --t1:#1a1a1a;--t2:#6b6b6b;--t3:#9e9e9e;
+  --border:rgba(0,0,0,0.1);--border-md:rgba(0,0,0,0.18);
+  --teal-50:#E1F5EE;--teal-100:#9FE1CB;--teal-200:#5DCAA5;
+  --teal-400:#1D9E75;--teal-600:#0F6E56;--teal-800:#085041;
+  --r:8px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg0:#161616;--bg1:#1e1e1e;--bg2:#2a2a2a;
+    --t1:#e8e8e8;--t2:#a0a0a0;--t3:#666;
+    --border:rgba(255,255,255,0.1);--border-md:rgba(255,255,255,0.18);
+    --teal-50:#0a2a1f;--teal-100:#1a4a35;--teal-200:#1D9E75;
+    --teal-600:#5DCAA5;--teal-800:#9FE1CB;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg0);color:var(--t1);font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+/* Header */
+.hdr{background:var(--bg2);border-bottom:0.5px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--teal-800)}
+.logo-icon{width:32px;height:32px;background:var(--teal-400);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:18px}
+.srch{flex:1;max-width:440px;display:flex;align-items:center;gap:8px;background:var(--bg1);border:0.5px solid var(--border);border-radius:var(--r);padding:8px 13px}
+.srch i{color:var(--t3);font-size:15px;flex-shrink:0}
+.srch input{border:none;background:transparent;outline:none;font-size:13px;color:var(--t1);width:100%}
+.srch input::placeholder{color:var(--t3)}
+.ver-badge{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--teal-50);color:var(--teal-800);font-weight:600;white-space:nowrap;border:0.5px solid var(--teal-100)}
+
+/* Notice */
+.notice{background:var(--teal-50);border-bottom:0.5px solid var(--teal-100);padding:8px 24px;font-size:12px;color:var(--teal-600);display:flex;align-items:center;gap:7px}
+.notice i{font-size:14px;flex-shrink:0}
+
+/* Nav */
+.cats{display:flex;gap:6px;padding:10px 24px;background:var(--bg2);border-bottom:0.5px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{display:flex;align-items:center;gap:5px;font-size:12px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--border);background:var(--bg2);color:var(--t2);cursor:pointer;white-space:nowrap;transition:all .15s;font-family:inherit}
+.cat:hover{border-color:var(--teal-400);color:var(--teal-600)}
+.cat.active{background:var(--teal-50);color:var(--teal-800);border-color:var(--teal-200);font-weight:600}
+.cat i{font-size:13px}
+
+/* Layout */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 390px;max-width:1240px;margin:0 auto;min-height:calc(100vh - 148px)}
+
+/* Article list */
+.list{padding:14px 18px;background:var(--bg2);border-right:0.5px solid var(--border)}
+.list-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.list-lbl{font-size:11px;color:var(--t3);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.sort-btn{font-size:11px;color:var(--teal-400);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:3px;font-family:inherit}
+
+/* Cards */
+.card{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:9px;cursor:pointer;transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--teal-200)}
+.card.active{border-color:var(--teal-400);background:var(--teal-50)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.el-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.el-pyro{background:#FAECE7;color:#4A1B0C}
+.el-hydro{background:#E6F1FB;color:#042C53}
+.el-anemo{background:#E1F5EE;color:#04342C}
+.el-geo{background:#FAEEDA;color:#412402}
+.el-electro{background:#EEEDFE;color:#26215C}
+.el-cryo{background:#E6F1FB;color:#042C53}
+.el-dendro{background:#EAF3DE;color:#173404}
+.el-multi{background:#F1EFE8;color:#2C2C2A}
+.fav-btn{background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;transition:color .15s;flex-shrink:0}
+.fav-btn.saved{color:#D85A30}
+.new-tag,.hot-tag{display:inline-block;font-size:10px;border-radius:4px;padding:1px 5px;margin-right:4px;vertical-align:1px;font-weight:600}
+.new-tag{color:#D85A30;background:#FAECE7}
+.hot-tag{color:var(--teal-800);background:var(--teal-50)}
+.card-title{font-size:13px;font-weight:500;color:var(--t1);line-height:1.4;margin-bottom:6px}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--t3);flex-wrap:wrap}
+.card-meta i{font-size:12px;vertical-align:-1px;margin-right:2px}
+
+/* Detail panel */
+.detail{padding:18px;background:var(--bg1);position:sticky;top:148px;max-height:calc(100vh - 148px);overflow-y:auto;scrollbar-width:thin}
+.hero{background:var(--teal-50);border-radius:12px;padding:17px;margin-bottom:14px;border:0.5px solid var(--teal-100)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.hero-cat{font-size:11px;color:var(--teal-600);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.ver-chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--teal-800);color:var(--teal-50);font-weight:500}
+.hero-title{font-size:17px;font-weight:600;color:var(--teal-800);line-height:1.35;margin-bottom:9px}
+.hero-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.htag{font-size:11px;padding:2px 9px;border-radius:20px;background:rgba(29,158,117,.13);color:var(--teal-600)}
+.hero-stats{display:flex;gap:14px;font-size:11px;color:var(--teal-600);flex-wrap:wrap}
+.hero-stats i{font-size:13px;vertical-align:-1px;margin-right:2px}
+.rating-row{display:flex;align-items:center;gap:7px;padding:9px 13px;background:var(--bg2);border-radius:var(--r);border:0.5px solid var(--border);margin-bottom:14px}
+.stars{color:#BA7517;font-size:14px;letter-spacing:1px}
+.rnum{font-size:14px;font-weight:600;color:var(--t1)}
+.rcnt{font-size:11px;color:var(--t3)}
+.dsec{margin-bottom:15px}
+.dsec-h{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.dsec-h i{color:var(--teal-400);font-size:16px}
+.chars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.char-pill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--bg2);font-size:10px;color:var(--t2);text-align:center}
+.char-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+.steps{list-style:none}
+.step{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;font-size:12px;color:var(--t2);line-height:1.6}
+.snum{width:20px;height:20px;border-radius:50%;background:var(--teal-400);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.tip{background:var(--bg2);border-left:3px solid var(--teal-400);border-radius:0 var(--r) var(--r) 0;padding:10px 13px;font-size:12px;color:var(--t2);line-height:1.65;margin-bottom:8px}
+.action-row{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}
+.btn{font-size:12px;padding:8px 16px;border-radius:var(--r);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:opacity .15s}
+.btn:hover{opacity:.8}
+.btn-p{background:var(--teal-400);color:#fff;border:none;font-weight:500}
+.btn-s{background:var(--bg2);color:var(--t2);border:0.5px solid var(--border-md)}
+.ad-slot{border:1px dashed var(--border-md);border-radius:var(--r);padding:16px;text-align:center;font-size:11px;color:var(--t3);margin-top:15px;line-height:1.8}
+.ad-slot i{font-size:20px;display:block;margin-bottom:4px}
+.empty{padding:40px 20px;text-align:center;font-size:13px;color:var(--t3)}
+.empty i{font-size:32px;display:block;margin-bottom:8px}
+.footer{text-align:center;padding:22px;font-size:12px;color:var(--t3);border-top:0.5px solid var(--border);background:var(--bg2);margin-top:0}
+.footer a{color:var(--teal-400)}
+
+@media(max-width:780px){
+  .body{grid-template-columns:1fr}
+  .detail{position:static;max-height:none;top:auto}
+  .hdr{padding:10px 16px;gap:10px}
+  .notice,.cats{padding:8px 16px}
+  .list{padding:12px 14px}
+  .detail{padding:14px}
+  .chars-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!--
+  =============================================
+  SEO静态内容区 — Google爬虫可完整读取
+  =============================================
+-->
+<div style="position:absolute;left:-9999px;width:1px;overflow:hidden" aria-hidden="true">
+<h1>原神攻略站 2025 — 角色培养、深境螺旋、阵容推荐全攻略</h1>
+
+<article><h2>胡桃完整攻略 2025</h2>
+<p>胡桃是原神最强火系主C，E技能蝴蝶状态消耗HP换取高额攻击力加成，配合行秋水元素触发蒸发反应打出超高伤害。推荐配队：胡桃、行秋、钟离、万叶。武器首选护摩之杖，圣遗物4件追忆之注连，暴击率70%以上。</p></article>
+
+<article><h2>那维莱特完整攻略 2025</h2>
+<p>那维莱特是原神5.x版本最强水系主C，长按普通攻击积累判决值后发动水球造成大量伤害。推荐配队：那维莱特、芙宁娜、万叶、钟离。武器推荐苍古自由之誓，圣遗物4件沉沦之心，暴击率70%以上。</p></article>
+
+<article><h2>钟离完整攻略 2025</h2>
+<p>钟离是原神最强盾辅，E技能召唤岩柱降低敌人全元素抗性20%，护盾强度极高。推荐配队：钟离、胡桃、行秋、万叶。武器选西风长枪，圣遗物2宗室+2千岩，暴击率50%以上。</p></article>
+
+<article><h2>万叶完整攻略 2025</h2>
+<p>万叶是原神最强风系辅助，E技能扩散元素并为全队提升对应元素伤害加成40%。武器首选苍古自由之誓，圣遗物4件翠绿之影，全部堆元素精通至900以上。适合所有反应队伍。</p></article>
+
+<article><h2>雷电将军完整攻略 2025</h2>
+<p>雷电将军是原神最强国家队核心，Q技能梦想一刀形态为全队快速充能。国家队阵容：雷电将军、香菱、行秋、北斗，可零氪通关深渊12层。武器首选薙草之稻光，四星推荐喜多院十文字。</p></article>
+
+<article><h2>深境螺旋12层满星攻略 5.7版本</h2>
+<p>原神深境螺旋12层5.7版本攻略。上半推荐水雷国队：行秋、北斗、菲谢尔、砂糖。下半推荐胡桃蒸发队：胡桃、行秋、钟离、万叶。本期有大量岩甲敌人，建议带火系角色破甲。</p></article>
+
+<article><h2>原神永冻队组队攻略</h2>
+<p>永冻队最强阵容：神里绫华、行秋、万叶、迪奥娜。核心是持续挂水触发冻结控制所有敌人，万叶扩散冰元素提升冰伤40%。绫华武器推荐雾切之回光，圣遗物4件冰风迷途的勇士。</p></article>
+
+<article><h2>原神四星武器推荐 零氪玩家攻略</h2>
+<p>原神四星武器推荐：法器西风秘典，单手剑西风剑或铁蜂刺，长柄西风长枪或喜多院十文字，弓祭礼弓或绝弦，双手剑钟剑或西风大剑。西风系列是零氪玩家性价比最高选择。</p></article>
+
+<article><h2>原神新手入门攻略 从AR1到AR55路线图</h2>
+<p>原神新手攻略路线：AR1-20跟主线剧情，AR20-35完成冒险家手册，AR35-45开始刷圣遗物培养主C，AR45-55攻略深境螺旋。树脂AR35前不要浪费在圣遗物副本，每天日常委托领60原石。</p></article>
+
+<article><h2>原神香菱完整攻略 最强四星火系</h2>
+<p>香菱是原神最强四星火系角色，Q技能旋火轮后台持续输出，配合行秋触发蒸发反应。国家队标配角色，零氪必培养。武器推荐西风长枪，圣遗物4件绝缘之旗印。</p></article>
+</div>
+
+<!-- ===== 页面主体 ===== -->
+<header class="hdr">
+  <a class="logo" href="/">
+    <div class="logo-icon"><i class="ti ti-wind"></i></div>
+    原神攻略站
+  </a>
+  <div class="srch">
+    <i class="ti ti-search"></i>
+    <input id="q" type="search" placeholder="搜索角色名、副本、队伍…" oninput="render()" autocomplete="off" aria-label="搜索攻略">
+  </div>
+  <span class="ver-badge">5.7 版本</span>
+</header>
+
+<div class="notice">
+  <i class="ti ti-bell-ringing"></i>
+  📢 5.7 版本：那维莱特强化 · 深境螺旋12层新阵容已更新 · 新活动「夏日庆典」开放
+</div>
+
+<nav class="cats" aria-label="攻略分类">
+  <button class="cat active" onclick="setCat(this,'all')"><i class="ti ti-layout-grid"></i>全部</button>
+  <button class="cat" onclick="setCat(this,'char')"><i class="ti ti-user"></i>角色攻略</button>
+  <button class="cat" onclick="setCat(this,'team')"><i class="ti ti-users"></i>组队阵容</button>
+  <button class="cat" onclick="setCat(this,'abyss')"><i class="ti ti-shield"></i>深境螺旋</button>
+  <button class="cat" onclick="setCat(this,'weapon')"><i class="ti ti-sword"></i>武器装备</button>
+  <button class="cat" onclick="setCat(this,'beginner')"><i class="ti ti-star"></i>新手入门</button>
+  <button class="cat" onclick="setCat(this,'hot')"><i class="ti ti-flame"></i>热门</button>
+</nav>
+
+<div class="body">
+  <main class="list">
+    <div class="list-hdr">
+      <span class="list-lbl" id="lbl">全部攻略</span>
+      <button class="sort-btn" onclick="toggleSort()">
+        <i class="ti ti-arrows-sort"></i><span id="sort-lbl">最新</span>
+      </button>
+    </div>
+    <div id="cards"></div>
+  </main>
+  <aside class="detail" id="detail"></aside>
+</div>
+
+<footer class="footer">
+  © 2025 <a href="https://hjsg234.github.io/genshin-wiki/">原神攻略站</a> · 每日更新 · 数据基于游戏实测 · 非官方网站
+</footer>
+
+<script>
+const EL={pyro:'🔥',hydro:'💧',anemo:'🌀',geo:'⛏️',electro:'⚡',cryo:'❄️',dendro:'🌱',multi:'✨'};
+const ELC={pyro:'el-pyro',hydro:'el-hydro',anemo:'el-anemo',geo:'el-geo',electro:'el-electro',cryo:'el-cryo',dendro:'el-dendro',multi:'el-multi'};
+
+const articles=[
+  {
+    id:0,cat:'char',el:'pyro',hot:true,isNew:false,
+    title:'胡桃完整攻略 2025 — 最强火系主C培养指南',
+    label:'角色攻略',ver:'5.6',
+    tags:['火系','主C','蒸发','高爆发'],
+    views:'38,200',likes:1420,time:'2天前',rating:4.9,rcount:892,
+    chars:[{n:'胡桃',e:'pyro'},{n:'行秋',e:'hydro'},{n:'钟离',e:'geo'},{n:'万叶',e:'anemo'}],
+    steps:[
+      'E技能进入蝴蝶状态后立刻消耗HP，血量越低攻击力加成越高',
+      '核心输出：行秋Q持续挂水 → 胡桃重击触发蒸发反应',
+      '钟离E护盾保障胡桃安全维持低血量Buff，无需担心被打死',
+      '万叶E聚怪扩散火元素，额外提升火伤加成约40%',
+      '手法循环：万叶E → 钟离E → 行秋QE → 胡桃E → 重击循环'
+    ],
+    tip1:'武器首选「护摩之杖」，低血量时攻击力+16%与胡桃机制完美契合。五星不可用时选「龙吟」，精炼「黑岩刺枪」是强力四星过渡选择。',
+    tip2:'圣遗物4件「追忆之注连」。主词条：时之沙选攻击力%，空之杯选火元素伤害加成，理之冠选暴击率或暴击伤害。暴击率优先堆至70%以上。'
+  },
+  {
+    id:1,cat:'char',el:'hydro',hot:true,isNew:true,
+    title:'那维莱特完整攻略 2025 — 水系最强输出角色',
+    label:'角色攻略',ver:'5.7',
+    tags:['水系','主C','零命可用','蓄力输出'],
+    views:'24,500',likes:980,time:'1天前',rating:4.9,rcount:620,
+    chars:[{n:'那维莱特',e:'hydro'},{n:'芙宁娜',e:'hydro'},{n:'万叶',e:'anemo'},{n:'钟离',e:'geo'}],
+    steps:[
+      '长按普通攻击积累「判决值」，满量后释放大范围水球伤害',
+      '芙宁娜Q开启后为团队持续提供治疗，同时叠加那维莱特自身增伤',
+      '万叶E聚怪扩散水元素，提升全队水伤加成约40%',
+      '钟离护盾防打断，保障蓄力输出不被中途终止',
+      '循环：钟离E → 芙宁娜QE → 万叶E → 那维莱特长按普攻'
+    ],
+    tip1:'武器首选「苍古自由之誓」（增伤+普攻速度）或「不灭龙瞳」（五星首选）。四星推荐「西风秘典」，保证元素爆发循环不断档。',
+    tip2:'圣遗物4件「沉沦之心」，暴击率70%以上后大量堆暴击伤害。那维莱特特殊机制：受到治疗越多自身增伤越高，芙宁娜是当前最佳搭档。'
+  },
+  {
+    id:2,cat:'char',el:'geo',hot:true,isNew:false,
+    title:'钟离完整攻略 2025 — 最强盾辅全面解析',
+    label:'角色攻略',ver:'5.6',
+    tags:['岩系','盾辅','减抗','万金油'],
+    views:'31,000',likes:1250,time:'3天前',rating:4.9,rcount:1050,
+    chars:[{n:'钟离',e:'geo'},{n:'胡桃',e:'pyro'},{n:'行秋',e:'hydro'},{n:'万叶',e:'anemo'}],
+    steps:[
+      'E长按召唤岩柱，使附近敌人全元素抗性降低20%',
+      '护盾强度极高，几乎免疫所有普通攻击，主C可以无压力输出',
+      'Q技能石化范围内敌人2-3秒，提供强力控场',
+      '钟离上场放完E后立即切换主C，减抗效果会持续约20秒',
+      '不需要充能堆叠也能稳定提供减抗，培养门槛低'
+    ],
+    tip1:'作为辅助时武器优先选「西风长枪」续航。圣遗物选2宗室+2千岩，或4件「悠古的磐岩」，暴击率堆至50%让Q技能更稳定。',
+    tip2:'钟离是当前版本最万能辅助，适合放进任何队伍。全元素减抗效果在深渊中极其宝贵，强烈推荐新手优先培养。'
+  },
+  {
+    id:3,cat:'char',el:'anemo',hot:false,isNew:false,
+    title:'万叶完整攻略 2025 — 最强风系辅助培养指南',
+    label:'角色攻略',ver:'5.6',
+    tags:['风系','辅助','增伤','聚怪'],
+    views:'19,500',likes:760,time:'4天前',rating:4.8,rcount:680,
+    chars:[{n:'万叶',e:'anemo'},{n:'胡桃',e:'pyro'},{n:'行秋',e:'hydro'},{n:'钟离',e:'geo'}],
+    steps:[
+      'E技能下坠攻击聚怪，同时扩散触碰到的元素给附近所有敌人',
+      '扩散后为全队提升对应元素伤害加成（精通每点+0.04%）',
+      'Q技能持续扩散风场内的元素，可覆盖多种元素增伤',
+      '万叶精通越高队伍增伤越强，建议堆至900精通以上',
+      '循环：万叶E → Q → 切换主C输出，可提供40%+元素增伤'
+    ],
+    tip1:'武器首选「苍古自由之誓」（精通+150且触发后全队攻击力+20%）。四星推荐「祭礼剑」/「西风剑」续航，或「铁蜂刺」纯精通流。',
+    tip2:'圣遗物4件「翠绿之影」，所有主词条选元素精通。万叶是性价比最高的辅助之一，适合几乎所有反应队伍，强烈推荐新手优先培养。'
+  },
+  {
+    id:4,cat:'char',el:'electro',hot:false,isNew:true,
+    title:'雷电将军完整攻略 2025 — 国家队核心角色详解',
+    label:'角色攻略',ver:'5.7',
+    tags:['雷系','国家队','充能','爆发输出'],
+    views:'18,200',likes:640,time:'今天',rating:4.8,rcount:455,
+    chars:[{n:'雷电将军',e:'electro'},{n:'香菱',e:'pyro'},{n:'行秋',e:'hydro'},{n:'北斗',e:'electro'}],
+    steps:[
+      '雷电将军Q进入梦想一刀形态，普攻变为雷元素并为后台角色快速充能',
+      '梦想一刀形态下换出其他角色使用技能，借助充能快速开Q',
+      '香菱后台旋火轮持续输出，借助协同攻击大幅放大总伤害',
+      '行秋后台雨剑挂水，与雷形成感电反应持续伤害',
+      '北斗提供雷伤减抗和协同攻击，强化整体感电输出'
+    ],
+    tip1:'武器首选「薙草之稻光」（雷电将军专武，增爆发伤害并为全队充能）。四星中「喜多院十文字」是最优解，提升战技伤害和充能效率。',
+    tip2:'雷电将军+香菱+行秋+北斗的「国家队」是当前深渊最稳定通关阵容，全四星可通关12层。强烈推荐新手优先培养这四个角色。'
+  },
+  {
+    id:5,cat:'abyss',el:'multi',hot:true,isNew:true,
+    title:'深境螺旋12层满星攻略 — 5.7版本最新阵容',
+    label:'深境螺旋',ver:'5.7',
+    tags:['深渊','12层','满星','5.7版本'],
+    views:'55,000',likes:2450,time:'3小时前',rating:4.9,rcount:1320,
+    chars:[{n:'那维莱特',e:'hydro'},{n:'胡桃',e:'pyro'},{n:'钟离',e:'geo'},{n:'万叶',e:'anemo'}],
+    steps:[
+      '上半推荐国家队：行秋+北斗+菲谢尔+砂糖，感电反应AOE清怪极快',
+      '下半推荐胡桃蒸发队：胡桃+行秋+钟离+万叶，单体爆发伤害极高',
+      '12-1：砂糖E先聚怪 → 全队爆发AOE，不要逐个击破',
+      '12-2重点：优先击杀会治疗的精英怪，防止敌人回血拖时间',
+      '12-3终关：先破盾卫护盾，再集中火力攻击BOSS核心'
+    ],
+    tip1:'5.7本期深渊敌人含大量岩甲和护盾单位，建议至少带一个火系角色（香菱/胡桃）用于快速破甲。零氪推荐：香菱+行秋+北斗+砂糖通关全层。',
+    tip2:'上半节奏最关键，开场必须先聚怪再AOE爆发，不要单打。时间紧张时优先清精英怪，不必强求清空全部小怪，节省时间冲满星。'
+  },
+  {
+    id:6,cat:'team',el:'multi',hot:false,isNew:false,
+    title:'原神国家队完整阵容攻略 — 零氪满星深渊首选',
+    label:'组队阵容',ver:'5.7',
+    tags:['国家队','感电','零氪','深渊首选'],
+    views:'27,000',likes:1080,time:'5天前',rating:4.8,rcount:890,
+    chars:[{n:'雷电将军',e:'electro'},{n:'香菱',e:'pyro'},{n:'行秋',e:'hydro'},{n:'北斗',e:'electro'}],
+    steps:[
+      '核心机制：雷电将军Q快速充能 → 香菱行秋Q快速循环',
+      '行秋Q挂水 + 北斗协同雷 → 持续感电反应覆盖全场',
+      '香菱旋火轮后台持续火伤，与水触发蒸发放大输出',
+      '雷电将军梦想一刀形态高额单体伤害收割残血',
+      '充能顺序：雷电Q → 换香菱QE → 换行秋QE → 换北斗QE → 回雷电'
+    ],
+    tip1:'这套阵容全部使用四星角色，无需五星即可稳定通关深渊12层。行秋是核心，武器推荐祭礼剑保证Q循环。香菱武器推荐西风长枪或喜多院十文字。',
+    tip2:'国家队在5.7版本依然是最稳定的通关阵容之一，适合零氪和新手玩家。培养门槛低，收益极高，是进入深渊的最佳起点阵容。'
+  },
+  {
+    id:7,cat:'team',el:'cryo',hot:false,isNew:false,
+    title:'永冻队完整组队指南 — 神里绫华最强控场阵容',
+    label:'组队阵容',ver:'5.6',
+    tags:['冻结','控制','神里绫华','高爆发'],
+    views:'15,200',likes:510,time:'6天前',rating:4.6,rcount:340,
+    chars:[{n:'神里绫华',e:'cryo'},{n:'行秋',e:'hydro'},{n:'万叶',e:'anemo'},{n:'迪奥娜',e:'cryo'}],
+    steps:[
+      '神里绫华E冲刺挂冰后接普攻+重击持续高速输出',
+      '行秋Q持续挂水，与冰元素触发冻结控制所有敌人',
+      '万叶E扩散冰元素，提升全队冰伤加成约40%',
+      '迪奥娜提供冰共鸣+护盾+治疗，保障团队续航',
+      '循环：行秋QE → 迪奥娜E → 万叶E → 绫华E冲刺 → 重击循环'
+    ],
+    tip1:'绫华武器推荐「雾切之回光」。圣遗物选4件「冰风迷途的勇士」，暴击率在冻结状态下大幅提升，尽量堆至80%以上。',
+    tip2:'永冻队对深渊多目标场景效果极佳，冻结控场可以大幅降低受伤。碎冰反应（冰+冰）对冻结单位额外造成200%攻击力伤害，伤害极高。'
+  },
+  {
+    id:8,cat:'weapon',el:'multi',hot:false,isNew:false,
+    title:'原神四星武器终极推荐 2025 — 零氪玩家必看',
+    label:'武器装备',ver:'5.6',
+    tags:['四星','零氪','武器推荐','性价比'],
+    views:'30,500',likes:990,time:'1周前',rating:4.7,rcount:730,
+    chars:[{n:'行秋',e:'hydro'},{n:'万叶',e:'anemo'},{n:'北斗',e:'electro'},{n:'香菱',e:'pyro'}],
+    steps:[
+      '法器：西风秘典（续航通用）/ 流浪乐章（爆发主C）/ 昭心（辅助专用）',
+      '单手剑：西风剑（续航辅助）/ 铁蜂刺（精通流）/ 祭礼剑（大招续航）',
+      '长柄：西风长枪（辅助通用）/ 喜多院十文字（战技增伤）/ 龙脊长枪（主C）',
+      '弓：祭礼弓（大招续航）/ 绝弦（激化阵容专用）/ 西风猎弓（辅助通用）',
+      '双手剑：钟剑（暴击增伤）/ 雨裁（蓄力攻击）/ 西风大剑（续航辅助）'
+    ],
+    tip1:'西风系列是四星武器中性价比最高的选择，元素充能回复对输出循环的贡献极大。零氪玩家优先把西风系列精炼到满，所有角色适用。',
+    tip2:'锻造武器「衔珠海皇」（法器）和「桂木斩长正」（单手剑）在特定角色上媲美五星，强烈建议打造。「喜多院十文字」是雷电将军/香菱的最强四星武器。'
+  },
+  {
+    id:9,cat:'beginner',el:'multi',hot:true,isNew:false,
+    title:'原神新手入门攻略 2025 — 从AR1到AR55完整路线图',
+    label:'新手入门',ver:'5.x',
+    tags:['零基础','路线图','必读','新手必看'],
+    views:'65,000',likes:2950,time:'2周前',rating:4.9,rcount:2200,
+    chars:[{n:'旅行者',e:'anemo'},{n:'安柏',e:'pyro'},{n:'丽莎',e:'electro'},{n:'柯莱',e:'dendro'}],
+    steps:[
+      'AR1-20：全力推主线剧情，解锁地图和系统，不要浪费树脂',
+      'AR20-35：完成冒险家手册任务，开启元素共鸣和队伍系统',
+      'AR35-45：开始用树脂刷圣遗物，优先培养一名主C角色',
+      'AR45-55：挑战深境螺旋前半段，按阵容方向培养完整四人队伍',
+      'AR55+：深耕圣遗物词条，优化副词条，全力攻略深渊12层'
+    ],
+    tip1:'树脂是原神最宝贵的资源，AR35前绝对不要用于刷圣遗物副本——世界等级低时圣遗物品质极差，完全是浪费。优先用树脂刷天赋材料和武器突破材料。',
+    tip2:'每天完成4次日常委托可获得60原石，坚持30天约1800原石≈接近一次十连。新手推荐优先培养国家队四角色：雷电将军/香菱/行秋/北斗，可稳定通关深渊。'
+  },
+  {
+    id:10,cat:'beginner',el:'multi',hot:false,isNew:false,
+    title:'原神零氪攻略 — 不充钱也能打满深渊12层',
+    label:'新手入门',ver:'5.x',
+    tags:['零氪','日常规划','资源管理','必读'],
+    views:'42,000',likes:1680,time:'10天前',rating:4.8,rcount:1340,
+    chars:[{n:'香菱',e:'pyro'},{n:'行秋',e:'hydro'},{n:'北斗',e:'electro'},{n:'砂糖',e:'anemo'}],
+    steps:[
+      '每天必做：日常委托（60原石）+ 树脂刷材料（160树脂）',
+      '活动期间全力冲刺，活动送的原石和素材不能错过',
+      '圣遗物优先主词条正确，不要执着于副词条全满',
+      '优先培养一套阵容，不要分散资源给太多角色',
+      '深渊重置时优先研究攻略，选对阵容比练习操作更重要'
+    ],
+    tip1:'零氪玩家必培养的四星角色：香菱（天赋本免费获得）、行秋（活动可获得）、北斗（常驻池）、砂糖（常驻池）。这四个角色可稳定通关深渊前12层。',
+    tip2:'不要因为广告或社区压力去冲动氪金。原神的零氪体验相当完整，通关全部主线和深渊完全不需要充值，合理规划资源才是零氪的核心。'
+  }
+];
+
+let favs=new Set(),cat='all',sort='new',sel=0;
+
+function filtered(){
+  let list=articles;
+  const q=(document.getElementById('q').value||'').toLowerCase().trim();
+  if(cat==='hot') list=list.filter(a=>a.hot);
+  else if(cat!=='all') list=list.filter(a=>a.cat===cat);
+  if(q) list=list.filter(a=>
+    a.title.toLowerCase().includes(q)||
+    a.tags.some(t=>t.includes(q))||
+    a.label.includes(q)||
+    a.chars.some(c=>c.n.includes(q))
+  );
+  if(sort==='hot') list=[...list].sort((a,b)=>b.likes-a.likes);
+  return list;
+}
+
+function renderCards(){
+  const list=filtered();
+  document.getElementById('lbl').textContent=`共 ${list.length} 篇`;
+  const el=document.getElementById('cards');
+  if(!list.length){
+    el.innerHTML='<div class="empty"><i class="ti ti-mood-empty"></i>没有找到相关攻略</div>';
+    return;
+  }
+  el.innerHTML=list.map(a=>`
+    <div class="card${a.id===sel?' active':''}" onclick="pick(${a.id})">
+      <div class="card-top">
+        <span class="el-badge ${ELC[a.el]}">${EL[a.el]} ${a.label}</span>
+        <button class="fav-btn${favs.has(a.id)?' saved':''}" onclick="fav(event,${a.id})" aria-label="收藏">
+          <i class="ti ti-bookmark"></i>
+        </button>
+      </div>
+      <div class="card-title">
+        ${a.isNew?'<span class="new-tag">NEW</span>':''}
+        ${a.hot?'<span class="hot-tag">热门</span>':''}
+        ${a.title}
+      </div>
+      <div class="card-meta">
+        <span><i class="ti ti-clock"></i>${a.time}</span>
+        <span><i class="ti ti-eye"></i>${a.views}</span>
+        <span><i class="ti ti-heart"></i>${a.likes}</span>
+        <span><i class="ti ti-layers"></i>v${a.ver}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDetail(id){
+  const a=articles.find(x=>x.id===id);
+  if(!a)return;
+  const s='★'.repeat(Math.round(a.rating))+'☆'.repeat(5-Math.round(a.rating));
+  document.getElementById('detail').innerHTML=`
+    <div class="hero">
+      <div class="hero-top">
+        <span class="hero-cat">${a.label}</span>
+        <span class="ver-chip">v${a.ver}</span>
+      </div>
+      <div class="hero-title">${a.title}</div>
+      <div class="hero-tags">${a.tags.map(t=>`<span class="htag">${t}</span>`).join('')}</div>
+      <div class="hero-stats">
+        <span><i class="ti ti-eye"></i>${a.views} 阅读</span>
+        <span><i class="ti ti-heart"></i>${a.likes} 点赞</span>
+        <span><i class="ti ti-clock"></i>${a.time}</span>
+      </div>
+    </div>
+    <div class="rating-row">
+      <span class="stars">${s}</span>
+      <span class="rnum">${a.rating}</span>
+      <span class="rcnt">(${a.rcount} 人评分)</span>
+    </div>
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-users"></i>推荐阵容</div>
+      <div class="chars-grid">
+        ${a.chars.map(c=>`<div class="char-pill"><div class="char-icon el-badge ${ELC[c.e]}">${EL[c.e]}</div><span>${c.n}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-list-check"></i>核心操作步骤</div>
+      <ul class="steps">${a.steps.map((s,i)=>`<li class="step"><div class="snum">${i+1}</div><span>${s}</span></li>`).join('')}</ul>
+    </div>
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-sword"></i>武器 & 圣遗物推荐</div>
+      <div class="tip">${a.tip1}</div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-h"><i class="ti ti-bulb"></i>进阶技巧</div>
+      <div class="tip">${a.tip2}</div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-p" onclick="this.innerHTML='<i class=\\'ti ti-check\\'></i> 已点赞'"><i class="ti ti-thumb-up"></i> 有帮助</button>
+      <button class="btn btn-s" onclick="share(this)"><i class="ti ti-share"></i> 分享</button>
+    </div>
+    <div class="ad-slot">
+      <i class="ti ti-ad"></i>
+      广告位<br>接入 Google AdSense 后自动展示广告
+    </div>
+  `;
+}
+
+function render(){renderCards();}
+function setCat(btn,c){cat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderCards();}
+function toggleSort(){sort=sort==='new'?'hot':'new';document.getElementById('sort-lbl').textContent=sort==='new'?'最新':'最热';renderCards();}
+function fav(e,id){e.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);renderCards();}
+function pick(id){sel=id;renderCards();renderDetail(id);if(window.innerWidth<=780)document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
+function share(btn){if(navigator.clipboard){navigator.clipboard.writeText(window.location.href).then(()=>{btn.innerHTML='<i class="ti ti-check"></i> 已复制';});}}
+
+renderCards();
+renderDetail(0);
+</script>
+</body>
+</html>
